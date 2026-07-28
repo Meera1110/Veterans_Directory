@@ -1,20 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Voice Search Veterans Directory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a3a2f">
+  <meta name="description" content="Hello Veterans — find fellow veterans by name or pincode">
+  <title>Hello Veterans</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>🎤 Veterans Voice Search</h1>
+  <div class="page">
+    <header class="brand">
+      <p class="brand-mark">Hello Veterans</p>
+      <p class="brand-tagline">Directory search — voice or text</p>
+    </header>
 
-<button onclick="startVoice()" class="mic-btn">Tap to Speak</button>
-<p id="heard"></p>
+    <section class="panel" aria-labelledby="branch-heading">
+      <h2 id="branch-heading" class="panel-title">Choose service</h2>
+      <div class="branch-grid" role="group" aria-label="Service branch">
+        <button type="button" class="branch-btn" data-branch="Army" aria-pressed="false">
+          <span class="branch-name">Army</span>
+        </button>
+        <button type="button" class="branch-btn" data-branch="Navy" aria-pressed="false">
+          <span class="branch-name">Navy</span>
+        </button>
+        <button type="button" class="branch-btn" data-branch="Air Force" aria-pressed="false">
+          <span class="branch-name">Air Force</span>
+        </button>
+      </div>
+    </section>
 
-<input id="search" placeholder="Search" onkeyup="filterList()" />
+    <section class="panel search-panel is-disabled" id="searchPanel" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="panel-title">Search</h2>
+      <p class="hint" id="branchHint">Select Army, Navy, or Air Force above to begin.</p>
 
-<ul id="list"></ul>
+      <div class="mode-toggle" role="tablist" aria-label="Search mode">
+        <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="voice" id="modeVoice">Voice</button>
+        <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="text" id="modeText">Text</button>
+      </div>
 
-<script src="app.js"></script>
+      <div class="mode-panel" id="voicePanel" data-active="true">
+        <p class="mode-help">Say the person’s name</p>
+        <button type="button" class="mic-btn" id="micBtn">Tap to Speak</button>
+        <p class="heard" id="heard" aria-live="polite"></p>
+      </div>
+
+      <div class="mode-panel" id="textPanel" data-active="false" hidden>
+        <p class="mode-help">Fill Name and/or Pincode</p>
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input type="search" id="nameInput" autocomplete="off" placeholder="e.g. Abraham" enterkeyhint="search">
+        </label>
+        <label class="field">
+          <span class="field-label">Pincode</span>
+          <input type="text" id="pincodeInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="e.g. 600016" enterkeyhint="search">
+        </label>
+        <button type="button" class="search-btn" id="textSearchBtn">Search</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading" class="panel-title">Results</h2>
+        <p class="results-meta" id="resultsMeta"></p>
+      </div>
+      <div id="list" class="card-list" role="list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
