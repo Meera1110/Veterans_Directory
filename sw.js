@@ -1,11 +1,14 @@
-const CACHE = "hello-veterans-v1";
+const CACHE = "afvoa-veterans-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./auth.js",
+  "./members.json",
   "./veterans.json",
-  "./manifest.json"
+  "./manifest.json",
+  "./images/afvoa-logo.jpg"
 ];
 
 self.addEventListener("install", (event) => {

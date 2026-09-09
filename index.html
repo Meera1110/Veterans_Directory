@@ -3,40 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1a3a2f">
-  <meta name="description" content="Hello Veterans — find fellow veterans by name or pincode">
-  <title>Hello Veterans</title>
+  <meta name="theme-color" content="#0f1f3d">
+  <meta name="description" content="AFVOA Chennai — Hello Veterans directory search">
+  <title>AFVOA Chennai — Hello Veterans</title>
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    #appScreen { display: none; }
+  </style>
 </head>
 <body>
-  <div class="page">
-    <header class="brand">
-      <p class="brand-mark">Hello Veterans</p>
-      <p class="brand-tagline">Directory search — voice or text</p>
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <!-- Login -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="images/afvoa-logo.jpg" alt="AFVOA Chennai — Hello Veterans" class="logo logo-large">
+      <p class="org-name">AFVOA Chennai</p>
+      <h1 class="login-title">Hello Veterans</h1>
+      <p class="login-subtitle">Sign in to open the directory</p>
+
+      <form id="loginForm" class="login-form" autocomplete="on">
+        <label class="field">
+          <span class="field-label">Email ID</span>
+          <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="your@email.com" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Member Number</span>
+          <input type="password" id="loginMemberId" name="memberId" autocomplete="current-password" inputmode="numeric" placeholder="e.g. 2002" required>
+        </label>
+        <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="primary-btn">Sign In</button>
+      </form>
+
+      <p class="login-help">Use the email and member number shared with you.</p>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="appScreen" class="page" hidden>
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="images/afvoa-logo.jpg" alt="" class="logo logo-small" aria-hidden="true">
+        <div>
+          <p class="org-name">AFVOA Chennai</p>
+          <h1 class="app-title">Hello Veterans</h1>
+          <p class="app-tagline">Directory Search — Voice or Text</p>
+        </div>
+      </div>
+      <button type="button" class="ghost-btn" id="logoutBtn">Sign Out</button>
     </header>
 
     <section class="panel" aria-labelledby="branch-heading">
-      <h2 id="branch-heading" class="panel-title">Choose service</h2>
+      <h2 id="branch-heading" class="panel-title">Choose Service</h2>
       <div class="branch-grid" role="group" aria-label="Service branch">
-        <button type="button" class="branch-btn" data-branch="Army" aria-pressed="false">
-          <span class="branch-name">Army</span>
+        <button type="button" class="branch-btn branch-army" data-branch="Army" aria-pressed="false">
+          <span class="branch-label">Indian Army</span>
         </button>
-        <button type="button" class="branch-btn" data-branch="Navy" aria-pressed="false">
-          <span class="branch-name">Navy</span>
+        <button type="button" class="branch-btn branch-navy" data-branch="Navy" aria-pressed="false">
+          <span class="branch-label">Indian Navy</span>
         </button>
-        <button type="button" class="branch-btn" data-branch="Air Force" aria-pressed="false">
-          <span class="branch-name">Air Force</span>
+        <button type="button" class="branch-btn branch-air" data-branch="Air Force" aria-pressed="false">
+          <span class="branch-label">Indian Air Force</span>
         </button>
       </div>
     </section>
 
     <section class="panel search-panel is-disabled" id="searchPanel" aria-labelledby="search-heading">
       <h2 id="search-heading" class="panel-title">Search</h2>
-      <p class="hint" id="branchHint">Select Army, Navy, or Air Force above to begin.</p>
+      <p class="hint" id="branchHint">After selecting one of the three Services, choose your mode of search below.</p>
 
       <div class="mode-toggle" role="tablist" aria-label="Search mode">
         <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="voice" id="modeVoice">Voice</button>
@@ -44,7 +82,7 @@
       </div>
 
       <div class="mode-panel" id="voicePanel" data-active="true">
-        <p class="mode-help">Say the person’s name</p>
+        <p class="mode-help">Tap the button below and say the name of the person</p>
         <button type="button" class="mic-btn" id="micBtn">Tap to Speak</button>
         <p class="heard" id="heard" aria-live="polite"></p>
       </div>
@@ -59,7 +97,7 @@
           <span class="field-label">Pincode</span>
           <input type="text" id="pincodeInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="e.g. 600016" enterkeyhint="search">
         </label>
-        <button type="button" class="search-btn" id="textSearchBtn">Search</button>
+        <button type="button" class="search-btn primary-btn" id="textSearchBtn">Search</button>
       </div>
     </section>
 
@@ -72,6 +110,7 @@
     </section>
   </div>
 
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

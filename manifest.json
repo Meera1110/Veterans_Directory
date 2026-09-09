@@ -1,11 +1,11 @@
 {
-  "name": "Hello Veterans",
-  "short_name": "Veterans",
-  "description": "Voice and text directory search for veterans",
+  "name": "AFVOA Chennai — Hello Veterans",
+  "short_name": "AFVOA",
+  "description": "AFVOA Chennai veterans directory — voice and text search",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3eee4",
-  "theme_color": "#1a3a2f",
+  "background_color": "#f7f3ea",
+  "theme_color": "#0f1f3d",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -14,17 +14,28 @@ const pincodeInput = document.getElementById("pincodeInput");
 const voicePanel = document.getElementById("voicePanel");
 const textPanel = document.getElementById("textPanel");
 
-fetch("veterans.json")
-  .then((r) => r.json())
-  .then((data) => {
-    veterans = data.veterans || [];
-    dataLoaded = true;
-    renderEmpty("Select Army, Navy, or Air Force to begin.");
-  })
-  .catch((err) => {
-    console.error("Error loading veterans data:", err);
-    renderEmpty("Error loading data. Please refresh the page.");
-  });
+function loadVeteransData() {
+  if (dataLoaded) return Promise.resolve();
+  return fetch("veterans.json")
+    .then((r) => r.json())
+    .then((data) => {
+      veterans = data.veterans || [];
+      dataLoaded = true;
+      renderEmpty("Select Army, Navy, or Air Force to begin.");
+    })
+    .catch((err) => {
+      console.error("Error loading veterans data:", err);
+      renderEmpty("Error loading data. Please refresh the page.");
+    });
+}
+
+window.addEventListener("afvoa:login", () => {
+  loadVeteransData();
+});
+
+if (!document.getElementById("appScreen").hidden) {
+  loadVeteransData();
+}
 
 document.querySelectorAll(".branch-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
