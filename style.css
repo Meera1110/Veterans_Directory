@@ -148,6 +148,12 @@ body {
   color: var(--ink-muted);
 }
 
+.guide-link {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
 .page {
   width: min(760px, 100%);
   margin: 0 auto;

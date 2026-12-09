@@ -1,7 +1,8 @@
-const CACHE = "afvoa-veterans-v3";
+const CACHE = "afvoa-veterans-v4";
 const ASSETS = [
   "./",
   "./index.html",
+  "./USER-GUIDE.html",
   "./style.css",
   "./app.js",
   "./auth.js",

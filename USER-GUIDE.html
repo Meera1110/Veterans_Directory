@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to use — AFVOA Chennai Hello Veterans</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --gold: #b8922e;
+      --text: #1a2233;
+      --muted: #4a5568;
+      --line: #d4d9e2;
+      --bg: #fdfbf7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .tricolor {
+      height: 5px;
+      background: linear-gradient(90deg, #ff9933 33%, #fff 33% 66%, #138808 66%);
+    }
+
+    .wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+  header {
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    header h1 {
+      margin: 0.5rem 0 0;
+      font-size: 2rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    header .sub {
+      margin: 0.75rem 0 0;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    header .url {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      background: var(--navy);
+      color: #fff;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    section {
+      margin-bottom: 2rem;
+      page-break-inside: avoid;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin: 0 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 5px solid var(--gold);
+    }
+
+    ol, ul {
+      margin: 0;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.65rem;
+    }
+
+    li strong {
+      color: var(--navy);
+    }
+
+    .box {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin: 1rem 0;
+    }
+
+    .box.highlight {
+      border-color: var(--gold);
+      background: #fffef8;
+    }
+
+    .box h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.05rem;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .one-page {
+      background: linear-gradient(135deg, #f0f4fa 0%, #fff 100%);
+      border: 3px solid var(--navy);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .one-page ol {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 2rem;
+      padding: 1rem 1.5rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      background: var(--navy);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    @media print {
+      .print-btn, .back { display: none; }
+      body { font-size: 16pt; background: #fff; }
+      .wrap { max-width: none; padding: 0.5in; }
+      header .url {
+        background: none;
+        color: var(--navy);
+        border: 2px solid var(--navy);
+        padding: 0.4rem 0.6rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 18px; }
+      header h1 { font-size: 1.65rem; }
+      header .url { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to directory</a>
+
+    <button type="button" class="print-btn" onclick="window.print()">Print this guide</button>
+
+    <header>
+      <p style="margin:0; font-family:Segoe UI,Arial,sans-serif; font-weight:700; letter-spacing:0.12em; color:var(--gold); font-size:0.95rem;">AFVOA CHENNAI</p>
+      <h1>Hello Veterans — User Guide</h1>
+      <p class="sub">How to sign in, install the app, and search the directory</p>
+      <a class="url" href="https://afvoa.in/VeteransDirectory/">https://afvoa.in/VeteransDirectory/</a>
+    </header>
+
+    <section>
+      <h2>1. What you need</h2>
+      <ul>
+        <li>A smartphone or computer with <strong>internet</strong></li>
+        <li>Your <strong>Email ID</strong> and <strong>Member Number</strong> (from AFVOA Chennai)</li>
+        <li><strong>Google Chrome</strong> on Android (best for voice and install)</li>
+        <li><strong>Safari</strong> on iPhone</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Sign in</h2>
+      <ol>
+        <li>Open the link above.</li>
+        <li>Type your <strong>Email ID</strong> (example: yourname@gmail.com).</li>
+        <li>Type your <strong>Member Number</strong> (example: 2002). This is your AFVOA member number.</li>
+        <li>Tap <strong>Sign In</strong>.</li>
+      </ol>
+      <p>If login fails, check spelling or contact the AFVOA Administrator.</p>
+    </section>
+
+    <section>
+      <h2>3. Install as an app (use the Install button)</h2>
+      <p>Installing puts an icon on your home screen so the directory opens like an app.</p>
+
+      <div class="box highlight">
+        <h3>On computer (Chrome or Edge)</h3>
+        <ol>
+          <li>Open <strong>https://afvoa.in/VeteransDirectory/</strong></li>
+          <li>Look at the <strong>address bar</strong> (top, where the website name is shown).</li>
+          <li>Click <strong>Install</strong> (⊕ or small monitor icon).</li>
+          <li>Click <strong>Install</strong> in the box that appears.</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h3>On Android phone (Chrome)</h3>
+        <ol>
+          <li>Open the link in <strong>Chrome</strong>.</li>
+          <li>Tap <strong>Install</strong> or <strong>Add to Home screen</strong> at the top.</li>
+          <li>If you do not see it: tap <strong>⋮</strong> (three dots) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+          <li>Next time, open the <strong>icon on your home screen</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h3>On iPhone (Safari)</h3>
+        <ol>
+          <li>Open the link in <strong>Safari</strong>.</li>
+          <li>Tap <strong>Share</strong> (square with arrow up).</li>
+          <li>Tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+        </ol>
+      </div>
+
+      <p><strong>Voice search:</strong> When the phone asks, allow <strong>microphone</strong> permission.</p>
+    </section>
+
+    <section>
+      <h2>4. Search for a veteran</h2>
+      <ol>
+        <li>Choose one service: <strong>Indian Army</strong>, <strong>Indian Navy</strong>, or <strong>Indian Air Force</strong>.</li>
+        <li>Choose <strong>Voice</strong> or <strong>Text</strong>.</li>
+      </ol>
+
+      <div class="box">
+        <h3>Voice</h3>
+        <ol>
+          <li>Tap <strong>Tap to Speak</strong>.</li>
+          <li>When it says <strong>Listening</strong>, say the person’s <strong>name</strong> clearly.</li>
+          <li>Read the results below.</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h3>Text</h3>
+        <ol>
+          <li>Enter <strong>Name</strong> and/or <strong>Pincode</strong> (you may use one or both).</li>
+          <li>Tap <strong>Search</strong>.</li>
+          <li>Each card shows name, service, phone, and address.</li>
+          <li>Tap a <strong>phone number</strong> to call (on a mobile phone).</li>
+        </ol>
+      </div>
+
+      <p>When finished, tap <strong>Sign Out</strong> (especially on a shared device).</p>
+    </section>
+
+    <section>
+      <h2>5. Quick help</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>Try this</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Page will not open</td>
+            <td>Check internet; use the full link afvoa.in/VeteransDirectory/</td>
+          </tr>
+          <tr>
+            <td>Cannot sign in</td>
+            <td>Check email and member number; contact office</td>
+          </tr>
+          <tr>
+            <td>Voice not working</td>
+            <td>Use Chrome; allow microphone; choose Army/Navy/Air Force first</td>
+          </tr>
+          <tr>
+            <td>No Install button</td>
+            <td>See Section 3 for Android, iPhone, or computer steps</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="one-page">
+      <h2 style="border: none; padding: 0; margin-bottom: 1rem;">One-page summary — print and keep</h2>
+      <ol>
+        <li>Open <strong>https://afvoa.in/VeteransDirectory/</strong></li>
+        <li><strong>Sign in</strong> — Email ID + Member Number</li>
+        <li><strong>Install</strong> — Computer: Install in address bar; Android: Chrome Install; iPhone: Safari → Add to Home Screen</li>
+        <li><strong>Army / Navy / Air Force</strong> → <strong>Voice</strong> (say name) or <strong>Text</strong> (name / pincode)</li>
+        <li>Tap phone number to call • <strong>Sign out</strong> when done</li>
+      </ol>
+    </section>
+
+    <footer>
+      AFVOA Chennai — Hello Veterans Directory<br>
+      For login help, contact your AFVOA Administrator.
+    </footer>
+  </div>
+</body>
+</html>
