@@ -16,6 +16,10 @@
 
     * { box-sizing: border-box; }
 
+    html {
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
@@ -23,6 +27,7 @@
       line-height: 1.55;
       color: var(--text);
       background: var(--bg);
+      overflow-x: hidden;
     }
 
     .tricolor {
@@ -32,8 +37,11 @@
 
     .wrap {
       max-width: 800px;
+      width: 100%;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 3rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
   header {
@@ -57,7 +65,8 @@
     }
 
     header .url {
-      display: inline-block;
+      display: block;
+      max-width: 100%;
       margin-top: 1rem;
       padding: 0.6rem 1rem;
       background: var(--navy);
@@ -67,7 +76,9 @@
       font-weight: 700;
       text-decoration: none;
       border-radius: 8px;
+      overflow-wrap: anywhere;
       word-break: break-all;
+      hyphens: none;
     }
 
     section {
@@ -86,22 +97,43 @@
     ol, ul {
       margin: 0;
       padding-left: 1.5rem;
+      padding-right: 0.25rem;
+      max-width: 100%;
     }
 
     li {
       margin-bottom: 0.65rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     li strong {
       color: var(--navy);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    p {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .url-text {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 0.95em;
     }
 
     .box {
       background: #fff;
       border: 2px solid var(--line);
       border-radius: 12px;
-      padding: 1.25rem 1.35rem;
+      padding: 1.25rem 1rem;
       margin: 1rem 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .box.highlight {
@@ -127,6 +159,8 @@
       padding: 0.75rem;
       text-align: left;
       vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     th {
@@ -199,7 +233,11 @@
     @media (max-width: 600px) {
       body { font-size: 18px; }
       header h1 { font-size: 1.65rem; }
-      header .url { font-size: 1.05rem; }
+      header .url { font-size: 1rem; padding: 0.55rem 0.75rem; }
+      h2 { font-size: 1.35rem; }
+      .box { padding: 1rem 0.85rem; }
+      ol, ul { padding-left: 1.25rem; }
+      table { font-size: 0.95rem; }
     }
   </style>
 </head>
@@ -245,7 +283,7 @@
       <div class="box highlight">
         <h3>On computer (Chrome or Edge)</h3>
         <ol>
-          <li>Open <strong>https://afvoa.in/VeteransDirectory/</strong></li>
+          <li>Open <span class="url-text">https://afvoa.in/VeteransDirectory/</span></li>
           <li>Look at the <strong>address bar</strong> (top, where the website name is shown).</li>
           <li>Click <strong>Install</strong> (⊕ or small monitor icon).</li>
           <li>Click <strong>Install</strong> in the box that appears.</li>
@@ -336,7 +374,7 @@
     <section class="one-page">
       <h2 style="border: none; padding: 0; margin-bottom: 1rem;">One-page summary — print and keep</h2>
       <ol>
-        <li>Open <strong>https://afvoa.in/VeteransDirectory/</strong></li>
+        <li>Open <span class="url-text">https://afvoa.in/VeteransDirectory/</span></li>
         <li><strong>Sign in</strong> — Email ID + Member Number</li>
         <li><strong>Install</strong> — Computer: Install in address bar; Android: Chrome Install; iPhone: Safari → Add to Home Screen</li>
         <li><strong>Army / Navy / Air Force</strong> → <strong>Voice</strong> (say name) or <strong>Text</strong> (name / pincode)</li>

@@ -1,4 +1,4 @@
-const CACHE = "afvoa-veterans-v4";
+const CACHE = "afvoa-veterans-v5";
 const ASSETS = [
   "./",
   "./index.html",
